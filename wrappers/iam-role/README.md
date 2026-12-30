@@ -12,9 +12,7 @@ This wrapper does not implement any extra functionality.
 
 ```hcl
 terraform {
-  source = "${get_repo_root()}//wrappers/iam-role"
-  # Alternative source:
-  # source = "git::git@github.com:datafy-io/terraform-datafy-iam-role.git//wrappers/iam-role?ref=main"
+  source = "tfr://registry.terraform.io/datafy-io/modules/aws//wrappers/iam-role?version=1.1.0"
 }
 
 inputs = {
@@ -49,7 +47,8 @@ inputs = {
 
 ```hcl
 module "wrapper" {
-  source = "../../wrappers/iam-role"
+  source  = "datafy-io/modules/aws//wrappers/iam-role"
+  version = "~> 1.0"
 
   defaults = { # Default values
     permissions_level = "AutoScaler"
@@ -84,9 +83,7 @@ module "wrapper" {
 
 ```hcl
 terraform {
-  source = "${get_repo_root()}//wrappers/iam-role"
-  # Alternative source:
-  # source = "git::git@github.com:datafy-io/terraform-datafy-iam-role.git//wrappers/iam-role?ref=main"
+  source = "tfr://registry.terraform.io/datafy-io/modules/aws//wrappers/iam-role?version=1.1.0"
 }
 
 inputs = {

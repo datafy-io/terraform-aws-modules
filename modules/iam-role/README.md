@@ -7,7 +7,8 @@ global or regional operation modes.
 
 ```hcl
 module "datafy_iam_role" {
-  source = "../../modules/iam-role"
+  source  = "datafy-io/modules/aws//modules/iam-role"
+  version = "~> 1.0"
 
   account_id        = "123e4567-e89b-12d3-a456-426614174000"
   permissions_level = "AutoScaler"
