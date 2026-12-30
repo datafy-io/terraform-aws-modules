@@ -56,20 +56,6 @@ run "sensor_denies_mutations" {
   }
 }
 
-run "sensor_can_read_volume_metrics_and_recommendations" {
-  variables {
-    permissions_level = "Sensor"
-  }
-
-  assert {
-    condition = alltrue([
-      for a in ["cloudwatch:GetMetricData", "compute-optimizer:GetEBSVolumeRecommendations"] :
-      contains(jsondecode(aws_iam_role_policy.datafy.policy).Statement[1].Action, a)
-    ])
-    error_message = "The read-only statement, which is allowed at every level, should cover CloudWatch metrics and Compute Optimizer EBS recommendations"
-  }
-}
-
 run "validation_policy_is_scoped_to_the_role" {
   assert {
     condition     = jsondecode(aws_iam_role_policy.datafy_validation.policy).Statement[0].Resource == aws_iam_role.datafy.arn
