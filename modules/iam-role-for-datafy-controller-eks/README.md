@@ -7,7 +7,8 @@ The module resolves the OIDC provider from `cluster_name`.
 
 ```hcl
 module "irsa" {
-  source = "../../modules/iam-role-for-datafy-controller-eks"
+  source  = "datafy-io/modules/aws//modules/iam-role-for-datafy-controller-eks"
+  version = "~> 1.0"
 
   cluster_name                = "my-eks-cluster"
   datafy_controller_namespace = "datafy-agent"

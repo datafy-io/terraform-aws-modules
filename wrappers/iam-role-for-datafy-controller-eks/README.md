@@ -12,7 +12,7 @@ This wrapper does not implement any extra functionality.
 
 ```hcl
 terraform {
-  source = "${get_repo_root()}//wrappers/iam-role-for-datafy-controller-eks"
+  source = "tfr://registry.terraform.io/datafy-io/modules/aws//wrappers/iam-role-for-datafy-controller-eks?version=1.1.0"
 }
 
 inputs = {
@@ -38,7 +38,8 @@ inputs = {
 
 ```hcl
 module "wrapper" {
-  source = "../../wrappers/iam-role-for-datafy-controller-eks"
+  source  = "datafy-io/modules/aws//wrappers/iam-role-for-datafy-controller-eks"
+  version = "~> 1.0"
 
   defaults = {
     datafy_controller_namespace            = "default"
