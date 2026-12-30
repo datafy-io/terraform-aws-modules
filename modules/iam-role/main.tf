@@ -85,7 +85,9 @@ resource "aws_iam_role_policy" "datafy" {
           "ec2:DescribeTags",
           "ec2:DescribeVolumes",
           "ec2:DescribeVolumeStatus",
-          "ec2:DescribeVolumesModifications"
+          "ec2:DescribeVolumesModifications",
+          "cloudwatch:GetMetricData",
+          "compute-optimizer:GetEBSVolumeRecommendations"
         ]
         Resource  = "*"
         Condition = local.regional_condition
